@@ -108,9 +108,6 @@
         <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-extrabold text-sm btn-3d shadow-lg">
           ĐĂNG NHẬP VÀO HỆ THỐNG 🚀
         </button>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 font-semibold">
-          👩‍🏫 <b>Tài khoản Admin mặc định:</b> <span class="text-indigo-700">admin@reading.edu.vn</span> / <span class="text-indigo-700">admin123</span>
-        </div>
       </form>
     </div>
   </div>
@@ -770,8 +767,7 @@ In addition, sorting household waste into organic, recyclable, and general trash
       document.getElementById('reader-unit-badge').textContent = `Khối ${p.grade} • Unit ${p.unit}`;
       document.getElementById('reader-title').textContent = p.title;
       document.getElementById('reader-passage').innerHTML = p.passage
-        .split(/
-+/)
+        .split(/\n+/)
         .map(para => `<p>${para}</p>`)
         .join('');
 
@@ -1158,8 +1154,7 @@ In addition, sorting household waste into organic, recyclable, and general trash
             explanation: el.querySelector('.eq-exp').value.trim()
           });
         } else if (type === 'group') {
-          const lines = el.querySelector('.eq-group-raw').value.split('
-').map(l => l.trim()).filter(Boolean);
+          const lines = el.querySelector('.eq-group-raw').value.split('\n').map(l => l.trim()).filter(Boolean);
           const subQuestions = lines.map(l => {
             const parts = l.split('=>');
             return { q: (parts[0] || '').trim(), answer: (parts[1] || '').trim() };
