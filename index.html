@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>READING MASTER THPT - Luyện Đọc Hiểu Global Success 10 - 11 - 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+    }
+    .reading-passage {
+      line-height: 1.85;
+      font-size: 1.02rem;
+    }
+    .reading-passage p {
+      margin-bottom: 1rem;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 border-2 border-indigo-100">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white text-3xl shadow-lg mb-3">
+          📖
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-indigo-700 via-sky-600 to-cyan-600 bg-clip-text text-transparent">
+          READING MASTER THPT
+        </h1>
+        <p class="text-slate-500 text-sm font-semibold mt-1">Hệ thống luyện Đọc hiểu Global Success 10 - 11 - 12</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl mb-5">
+        <button id="tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl font-bold text-sm bg-white text-indigo-600 shadow-sm transition">
+          Đăng Ký Học Sinh
+        </button>
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl font-bold text-sm text-slate-500 hover:text-slate-700 transition">
+          Đăng Nhập
+        </button>
+      </div>
+
+      <div id="auth-alert" class="hidden mb-4 p-3.5 rounded-2xl text-sm font-bold flex items-start gap-2"></div>
+
+      <!-- FORM ĐĂNG KÝ -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Họ và Tên Học Sinh *</label>
+          <input id="reg-name" type="text" required placeholder="VD: Trần Minh Quân" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Khối Lớp Chính *</label>
+            <select id="reg-grade" class="w-full px-3 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-bold text-sm bg-white">
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12" selected>Khối 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Lớp</label>
+            <input id="reg-class" type="text" placeholder="VD: 12A2" class="w-full px-3 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Email hoặc Tên Đăng Nhập *</label>
+          <input id="reg-email" type="text" required placeholder="VD: minhquan12a2@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Mật Khẩu *</label>
+          <input id="reg-password" type="password" required minlength="4" placeholder="Tối thiểu 4 ký tự" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-extrabold text-sm btn-3d shadow-lg">
+          TẠO TÀI KHOẢN HỌC SINH ✨
+        </button>
+      </form>
+
+      <!-- FORM ĐĂNG NHẬP -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Email / Tên Đăng Nhập</label>
+          <input id="login-email" type="text" required placeholder="Nhập email hoặc tài khoản" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Mật Khẩu</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none font-semibold text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-extrabold text-sm btn-3d shadow-lg">
+          ĐĂNG NHẬP VÀO HỆ THỐNG 🚀
+        </button>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 font-semibold">
+          👩‍🏫 <b>Tài khoản Admin mặc định:</b> <span class="text-indigo-700">admin@reading.edu.vn</span> / <span class="text-indigo-700">admin123</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GIAO DIỆN CHÍNH ỨNG DỤNG ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 glass-card border-b border-indigo-100 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center text-2xl shadow">
+            📖
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-base sm:text-lg text-slate-800 leading-tight">READING MASTER THPT</h1>
+              <span id="role-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase">ADMIN</span>
+            </div>
+            <p class="text-xs text-indigo-600 font-bold">Luyện Đọc Hiểu • Global Success 10 - 11 - 12</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <!-- Chọn đổi khối nhanh cho học sinh -->
+          <div id="student-grade-switcher" class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-xl">
+            <span class="text-[11px] font-extrabold text-indigo-600">Khối đang luyện:</span>
+            <select id="active-grade-select" onchange="changeActiveGrade(this.value)" class="bg-transparent font-extrabold text-xs text-indigo-900 outline-none cursor-pointer">
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+            <span id="nav-avatar" class="text-lg">🎓</span>
+            <div class="text-left leading-tight">
+              <div id="nav-name" class="text-xs font-extrabold text-slate-800">Học sinh</div>
+              <div id="nav-class" class="text-[10px] font-semibold text-slate-500">Lớp 12A1</div>
+            </div>
+          </div>
+
+          <button onclick="logout()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-bold text-xs transition">
+            Thoát
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="switchMainTab('units')" id="nav-tab-units" class="main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm whitespace-nowrap">
+          📚 Bài Đọc Theo Unit
+        </button>
+        <button onclick="switchMainTab('history')" id="nav-tab-history" class="main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-600 hover:bg-indigo-50 whitespace-nowrap">
+          📊 Lịch Sử & Feedback Của Tôi
+        </button>
+        <button onclick="switchMainTab('admin-dashboard')" id="nav-tab-admin-dashboard" class="hidden main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap">
+          📈 Admin: Thống Kê & Chấm Bài
+        </button>
+        <button onclick="switchMainTab('admin-editor')" id="nav-tab-admin-editor" class="hidden main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">
+          ✍️ Admin: Tạo / Chỉnh Sửa Đề Đọc
+        </button>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+
+      <!-- ==================== TAB 1: DANH SÁCH UNIT & BÀI ĐỌC ==================== -->
+      <section id="section-units" class="space-y-5">
+        <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 border border-indigo-100">
+          <div>
+            <h2 id="units-heading" class="text-xl font-extrabold text-slate-800">Lộ Trình Đọc Hiểu • Global Success 12</h2>
+            <p class="text-sm text-slate-500 font-medium">Mỗi Unit hiển thị % hoàn thành bắt buộc. Học sinh hoàn thành 100% các bài trong Unit để được ghi nhận.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-indigo-50 px-4 py-2.5 rounded-2xl border border-indigo-200">
+            <div>
+              <div class="text-[11px] font-extrabold text-indigo-500 uppercase">Tiến Độ Toàn Khối</div>
+              <div id="overall-grade-pct" class="text-xl font-extrabold text-indigo-800">0%</div>
+            </div>
+            <div class="w-24 h-3 bg-white rounded-full overflow-hidden border border-indigo-200">
+              <div id="overall-grade-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-500 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== MÀN HÌNH LÀM BÀI ĐỌC HIỂU ==================== -->
+      <section id="section-reader" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="exitReader()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm hover:bg-slate-50">
+            ← Quay lại danh sách Unit
+          </button>
+          <div class="flex items-center gap-2">
+            <span id="reader-unit-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs">Unit 1</span>
+            <span id="reader-type-badge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs">Đọc hiểu tổng hợp</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- CỘT TRÁI: VĂN BẢN ĐỌC HIỂU + AUDIO (NẾU CÓ) -->
+          <div class="lg:col-span-6 glass-card rounded-3xl p-6 border-2 border-indigo-100 shadow-sm lg:sticky lg:top-28 space-y-4 max-h-[82vh] overflow-y-auto">
+            <h2 id="reader-title" class="text-xl font-extrabold text-slate-800 leading-snug">Tiêu đề bài đọc</h2>
+
+            <!-- Audio Player (chỉ hiện nếu Admin có đính kèm file nghe) -->
+            <div id="reader-audio-box" class="hidden p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+              <div class="text-xs font-extrabold text-sky-800 flex items-center gap-1.5">
+                <span>🎧</span> File nghe đính kèm từ Giáo viên
+              </div>
+              <audio id="reader-audio-player" controls class="w-full h-10"></audio>
+            </div>
+
+            <div id="reader-passage" class="reading-passage text-slate-700 font-medium border-t border-slate-100 pt-4"></div>
+          </div>
+
+          <!-- CỘT PHẢI: CÂU HỎI ĐA DẠNG FORMAT -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-card rounded-3xl p-5 border border-slate-200 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-slate-800">📝 Hệ Thống Câu Hỏi & Nhiệm Vụ</h3>
+                <span id="reader-q-count" class="text-xs font-extrabold text-indigo-600">0 câu</span>
+              </div>
+
+              <div id="reader-questions-container" class="space-y-5"></div>
+
+              <button id="btn-submit-reading" onclick="submitReadingAttempt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white font-extrabold text-sm btn-3d shadow-lg">
+                ✅ NỘP BÀI & CHẤM ĐIỂM NGAY
+              </button>
+            </div>
+
+            <!-- KẾT QUẢ SAU KHI NỘP -->
+            <div id="reader-result-box" class="hidden glass-card rounded-3xl p-6 border-2 border-emerald-300 bg-emerald-50/70 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-700 uppercase">Kết quả tự động chấm</div>
+                  <div id="result-score-headline" class="text-3xl font-extrabold text-emerald-900 mt-1">8.0 / 10 điểm</div>
+                </div>
+                <span id="result-status-badge" class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Đạt yêu cầu</span>
+              </div>
+              <p id="result-detail-text" class="text-sm font-bold text-slate-700"></p>
+              <div id="result-teacher-feedback" class="hidden p-3.5 rounded-2xl bg-white border border-indigo-200 text-sm text-indigo-900"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LỊCH SỬ & FEEDBACK HỌC SINH ==================== -->
+      <section id="section-history" class="hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-800">📊 Lịch Sử Làm Bài & Nhận Xét Từ Giáo Viên</h2>
+            <p class="text-sm text-slate-500 font-medium">Xem lại điểm số các bài đã nộp và đọc feedback chi tiết từ giáo viên.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-100 text-xs font-extrabold text-slate-400 uppercase">
+                  <th class="py-3 px-3">Bài Đọc / Unit</th>
+                  <th class="py-3 px-3">Thời Gian Nộp</th>
+                  <th class="py-3 px-3">Điểm Tự Động</th>
+                  <th class="py-3 px-3">Điểm GV Chấm</th>
+                  <th class="py-3 px-3">Nhận Xét / Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="student-history-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ADMIN - THỐNG KÊ & CHẤM BÀI ==================== -->
+      <section id="section-admin-dashboard" class="hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 border-2 border-rose-200 bg-gradient-to-r from-rose-50/70 to-indigo-50/70 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold uppercase">Trung Tâm Quản Trị Admin</span>
+              <h2 class="text-2xl font-extrabold text-slate-800 mt-1.5">Thống Kê Tiến Độ Học Sinh & Chấm Bài / Feedback</h2>
+            </div>
+            <button onclick="exportExcelReport()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm btn-3d">
+              📊 Xuất Báo Cáo Excel
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100">
+              <div class="text-xs font-extrabold text-slate-400 uppercase">Tổng Học Sinh</div>
+              <div id="adm-stat-students" class="text-3xl font-extrabold text-rose-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100">
+              <div class="text-xs font-extrabold text-slate-400 uppercase">Tổng Bài Đọc Đã Đăng</div>
+              <div id="adm-stat-passages" class="text-3xl font-extrabold text-indigo-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100">
+              <div class="text-xs font-extrabold text-slate-400 uppercase">Tổng Lượt Nộp Bài</div>
+              <div id="adm-stat-submissions" class="text-3xl font-extrabold text-sky-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100">
+              <div class="text-xs font-extrabold text-slate-400 uppercase">Điểm Trung Bình</div>
+              <div id="adm-stat-avgscore" class="text-3xl font-extrabold text-emerald-600 mt-1">0.0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng tiến độ học sinh -->
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg font-extrabold text-slate-800">👥 Tiến Độ Hoàn Thành Của Từng Học Sinh</h3>
+            <select id="adm-filter-grade" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl border border-slate-200 font-bold text-xs sm:text-sm bg-white">
+              <option value="all">Tất cả khối (10, 11, 12)</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-100 text-xs font-extrabold text-slate-400 uppercase">
+                  <th class="py-3 px-3">Học Sinh</th>
+                  <th class="py-3 px-3">Khối / Lớp</th>
+                  <th class="py-3 px-3">Số Bài Đã Làm</th>
+                  <th class="py-3 px-3">% Hoàn Thành Khối</th>
+                  <th class="py-3 px-3">Điểm TB</th>
+                </tr>
+              </thead>
+              <tbody id="adm-students-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bảng chấm bài & gửi Feedback -->
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-800">✍️ Danh Sách Bài Nộp — Chấm Lại & Gửi Feedback</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-100 text-xs font-extrabold text-slate-400 uppercase">
+                  <th class="py-3 px-3">Học Sinh</th>
+                  <th class="py-3 px-3">Bài Đọc</th>
+                  <th class="py-3 px-3">Điểm Máy Chấm</th>
+                  <th class="py-3 px-3">Điểm GV & Feedback</th>
+                  <th class="py-3 px-3 text-right">Lưu</th>
+                </tr>
+              </thead>
+              <tbody id="adm-submissions-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ADMIN - TẠO / CHỈNH SỬA ĐỀ ĐỌC ĐA DẠNG FORMAT ==================== -->
+      <section id="section-admin-editor" class="hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 border-2 border-amber-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-800">✍️ Công Cụ Đăng & Chỉnh Sửa Bài Đọc Hiểu</h2>
+              <p class="text-sm text-slate-500 font-medium">Hỗ trợ đầy đủ format đề tiếng Anh: <b>MCQ (Trắc nghiệm)</b>, <b>True / False</b>, <b>Điền từ (Fill in the blank)</b>, <b>Câu hỏi chùm (Group/Passage Questions)</b> và đính kèm file nghe (nếu cần).</p>
+            </div>
+            <button onclick="resetEditorForm()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+              + Soạn Đề Mới
+            </button>
+          </div>
+
+          <input type="hidden" id="edit-passage-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Khối Lớp *</label>
+              <select id="ed-grade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm bg-white">
+                <option value="10">Khối 10 (Global Success 10)</option>
+                <option value="11">Khối 11 (Global Success 11)</option>
+                <option value="12" selected>Khối 12 (Global Success 12)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Unit (1 - 10) *</label>
+              <select id="ed-unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm bg-white">
+                <option value="1">Unit 1</option><option value="2">Unit 2</option><option value="3">Unit 3</option>
+                <option value="4">Unit 4</option><option value="5">Unit 5</option><option value="6">Unit 6</option>
+                <option value="7">Unit 7</option><option value="8">Unit 8</option><option value="9">Unit 9</option>
+                <option value="10">Unit 10</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Tiêu Đề Bài Đọc *</label>
+              <input id="ed-title" type="text" placeholder="VD: Reading 1 - Green Living Habits" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Nội Dung Bài Đọc (Passage) *</label>
+            <textarea id="ed-passage" rows="6" placeholder="Dán toàn bộ văn bản tiếng Anh vào đây..." class="w-full p-4 rounded-2xl border border-slate-200 text-sm font-medium outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="block text-xs font-extrabold text-sky-800 uppercase mb-1">🎧 Đính kèm File Nghe (Tùy chọn)</label>
+              <input id="ed-audio-url" type="text" placeholder="Dán link file .mp3 trực tiếp (nếu có)" class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-xs font-semibold outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-sky-800 uppercase mb-1">Hoặc tải file .mp3 từ máy tính</label>
+              <input id="ed-audio-file" type="file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="text-xs font-semibold text-slate-600" />
+            </div>
+          </div>
+
+          <!-- DANH SÁCH CÂU HỎI BUILDER -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-slate-800">🧩 Thêm Câu Hỏi Vào Bài Đọc</h3>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="addQuestionBlock('mcq')" class="px-3 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold text-xs">+ MCQ (4 lựa chọn)</button>
+                <button type="button" onclick="addQuestionBlock('tf')" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-xs">+ True / False</button>
+                <button type="button" onclick="addQuestionBlock('fill')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-xs">+ Điền từ</button>
+                <button type="button" onclick="addQuestionBlock('group')" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 font-extrabold text-xs">+ Câu hỏi chùm</button>
+              </div>
+            </div>
+            <div id="ed-questions-list" class="space-y-4"></div>
+          </div>
+
+          <button onclick="savePassageFromEditor()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-extrabold text-sm btn-3d shadow-lg">
+            💾 LƯU & XUẤT BẢN BÀI ĐỌC LÊN HỆ THỐNG
+          </button>
+        </div>
+
+        <!-- DANH SÁCH BÀI ĐÃ ĐĂNG ĐỂ CHỈNH SỬA / XÓA -->
+        <div class="glass-card rounded-3xl p-6 space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-800">📂 Quản Lý Các Bài Đọc Hiện Có</h3>
+          <div id="adm-passages-manage-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ==================== CẤU HÌNH ADMIN & DỮ LIỆU ====================
+    const ADMIN_EMAIL = 'admin@reading.edu.vn';
+    const ADMIN_PASS = 'admin123';
+
+    const KEYS = {
+      USERS: 'rm_users_v1',
+      CURRENT: 'rm_current_user_v1',
+      PASSAGES: 'rm_passages_v1',
+      SUBMISSIONS: 'rm_submissions_v1'
+    };
+
+    const UNIT_TITLES = {
+      '10': [
+        'Family Life', 'Humans and the Environment', 'Music', 'For a Better Community', 'Inventions',
+        'Gender Equality', 'Viet Nam and International Organisations', 'New Ways to Learn', 'Protecting the Environment', 'Ecotourism'
+      ],
+      '11': [
+        'A Long and Healthy Life', 'The Generation Gap', 'Cities of the Future', 'ASEAN and Viet Nam', 'Global Warming',
+        'Preserving Our Heritage', 'Education Options for School-Leavers', 'Becoming Independent', 'Social Issues', 'The Ecosystem'
+      ],
+      '12': [
+        'Life Stories We Admire', 'A Multicultural World', 'Green Living', 'Urbanisation', 'The World of Work',
+        'Artificial Intelligence', 'The World of Mass Media', 'Wildlife Conservation', 'Career Paths', 'Lifelong Learning'
+      ]
+    };
+
+    const DEFAULT_PASSAGES = [
+      {
+        id: 'p_12_u3_1',
+        grade: '12',
+        unit: '3',
+        title: 'Going Green in Daily Life',
+        audioUrl: '',
+        passage: `In recent years, living a green lifestyle has become more popular among Vietnamese teenagers. Many high schools now encourage students to bring reusable water bottles and cloth bags instead of single-use plastic items. By doing this, each student can significantly reduce the amount of plastic waste sent to local landfills.
+
+In addition, sorting household waste into organic, recyclable, and general trash is another simple habit that makes a big difference. Composting food scraps helps turn waste into useful fertiliser for school gardens, while recycling paper and metal saves natural resources and reduces carbon emissions.`,
+        questions: [
+          {
+            type: 'mcq',
+            prompt: 'What is the main idea of the passage?',
+            options: [
+              'How to build a landfill near schools',
+              'Simple green habits among Vietnamese teenagers',
+              'Why plastic bottles are cheaper than glass',
+              'The history of recycling factories'
+            ],
+            answer: '1',
+            explanation: 'Toàn bài nói về các thói quen sống xanh đơn giản của học sinh THPT Việt Nam.'
+          },
+          {
+            type: 'tf',
+            prompt: 'Students are encouraged to use single-use plastic items at school.',
+            answer: 'False',
+            explanation: 'Đoạn 1 ghi rõ: "reusable water bottles and cloth bags instead of single-use plastic items".'
+          },
+          {
+            type: 'fill',
+            prompt: 'Composting food scraps helps turn waste into useful ______ for school gardens.',
+            answer: 'fertiliser',
+            explanation: 'Từ cần điền nằm trong câu đầu đoạn 2.'
+          },
+          {
+            type: 'group',
+            prompt: 'Read paragraph 2 and answer the sub-questions:',
+            subQuestions: [
+              { q: 'Which type of waste is mentioned alongside recyclable and general trash?', answer: 'organic' },
+              { q: 'Does recycling paper help save natural resources? (Yes/No)', answer: 'Yes' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p_10_u1_1',
+        grade: '10',
+        unit: '1',
+        title: 'Sharing Household Chores Equally',
+        audioUrl: '',
+        passage: `In modern families, both parents often work full-time jobs. Therefore, sharing household chores equally is essential for a happy home. When children participate in daily tasks like doing the washing-up, tidying their rooms, or taking out the rubbish, they learn responsibility and important life skills early.`,
+        questions: [
+          {
+            type: 'mcq',
+            prompt: 'Why is sharing household chores important in modern families?',
+            options: [
+              'Because children do not go to school',
+              'Because both parents often work full-time jobs',
+              'Because chores are only for teenagers',
+              'Because cleaning is very expensive'
+            ],
+            answer: '1',
+            explanation: 'Ngay câu đầu: "both parents often work full-time jobs".'
+          },
+          {
+            type: 'tf',
+            prompt: 'Doing chores helps children develop responsibility.',
+            answer: 'True',
+            explanation: 'Cuối đoạn: "they learn responsibility and important life skills early".'
+          }
+        ]
+      },
+      {
+        id: 'p_11_u1_1',
+        grade: '11',
+        unit: '1',
+        title: 'Building Healthy Habits for Teens',
+        audioUrl: '',
+        passage: `A long and healthy life starts with small daily choices. Eating a balanced diet rich in vegetables, exercising regularly, and getting at least eight hours of sleep each night can boost your energy and immune system. Teenagers should also cut down on sugary drinks and late-night screen time.`,
+        questions: [
+          {
+            type: 'fill',
+            prompt: 'Getting at least ______ hours of sleep each night helps boost energy.',
+            answer: 'eight',
+            explanation: 'Trong bài ghi: "at least eight hours of sleep".'
+          },
+          {
+            type: 'tf',
+            prompt: 'Teenagers should drink more sugary beverages at night.',
+            answer: 'False',
+            explanation: 'Bài khuyên nên cắt giảm ("cut down on sugary drinks").'
+          }
+        ]
+      }
+    ];
+
+    let currentUser = null;
+    let activeGrade = '12';
+    let activePassage = null;
+    let tempUploadedAudio = '';
+
+    function getDB(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function setDB(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+    function getPassages() {
+      const list = getDB(KEYS.PASSAGES, null);
+      if (!list || !list.length) {
+        setDB(KEYS.PASSAGES, DEFAULT_PASSAGES);
+        return DEFAULT_PASSAGES;
+      }
+      return list;
+    }
+
+    // ==================== AUTH ====================
+    function switchAuthTab(tab) {
+      document.getElementById('auth-alert').classList.add('hidden');
+      const isReg = tab === 'register';
+      document.getElementById('form-register').classList.toggle('hidden', !isReg);
+      document.getElementById('form-login').classList.toggle('hidden', isReg);
+      document.getElementById('tab-register').className = isReg ? 'py-2.5 rounded-xl font-bold text-sm bg-white text-indigo-600 shadow-sm' : 'py-2.5 rounded-xl font-bold text-sm text-slate-500';
+      document.getElementById('tab-login').className = !isReg ? 'py-2.5 rounded-xl font-bold text-sm bg-white text-sky-600 shadow-sm' : 'py-2.5 rounded-xl font-bold text-sm text-slate-500';
+    }
+
+    function showAuthAlert(msg, isError = true) {
+      const el = document.getElementById('auth-alert');
+      el.className = `mb-4 p-3.5 rounded-2xl text-sm font-bold flex items-start gap-2 ${isError ? 'bg-amber-50 border border-amber-300 text-amber-900' : 'bg-emerald-50 border border-emerald-300 text-emerald-800'}`;
+      el.innerHTML = `<span>${isError ? '⚠️' : '✅'}</span><div>${msg}</div>`;
+      el.classList.remove('hidden');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const grade = document.getElementById('reg-grade').value;
+      const className = document.getElementById('reg-class').value.trim() || `Lớp ${grade}`;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (email === ADMIN_EMAIL) return showAuthAlert('Email này dành riêng cho quản trị viên.');
+      const users = getDB(KEYS.USERS, {});
+      if (users[email]) return showAuthAlert('Tài khoản này đã tồn tại. Vui lòng chuyển sang tab Đăng Nhập.');
+
+      const newUser = { name, grade, className, email, password, isAdmin: false, createdAt: new Date().toLocaleDateString('vi-VN') };
+      users[email] = newUser;
+      setDB(KEYS.USERS, users);
+      currentUser = newUser;
+      setDB(KEYS.CURRENT, currentUser);
+      enterApp();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      if (email === ADMIN_EMAIL && password === ADMIN_PASS) {
+        currentUser = { name: 'Giáo viên (Admin)', grade: '12', className: 'Quản trị viên', email: ADMIN_EMAIL, isAdmin: true };
+        setDB(KEYS.CURRENT, currentUser);
+        enterApp();
+        return;
+      }
+
+      const users = getDB(KEYS.USERS, {});
+      if (!users[email]) return showAuthAlert('Chưa tìm thấy tài khoản này. Em hãy Đăng ký trước nhé!');
+      if (users[email].password !== password) return showAuthAlert('Mật khẩu chưa chính xác.');
+
+      currentUser = users[email];
+      setDB(KEYS.CURRENT, currentUser);
+      enterApp();
+    }
+
+    function logout() {
+      localStorage.removeItem(KEYS.CURRENT);
+      currentUser = null;
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    function enterApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      const isAdmin = Boolean(currentUser.isAdmin);
+      activeGrade = currentUser.grade || '12';
+      document.getElementById('active-grade-select').value = activeGrade;
+      document.getElementById('role-badge').classList.toggle('hidden', !isAdmin);
+      document.getElementById('nav-tab-admin-dashboard').classList.toggle('hidden', !isAdmin);
+      document.getElementById('nav-tab-admin-editor').classList.toggle('hidden', !isAdmin);
+      document.getElementById('nav-avatar').textContent = isAdmin ? '👩‍🏫' : '🎓';
+      document.getElementById('nav-name').textContent = currentUser.name;
+      document.getElementById('nav-class').textContent = currentUser.className;
+
+      if (isAdmin) {
+        switchMainTab('admin-dashboard');
+      } else {
+        switchMainTab('units');
+      }
+    }
+
+    function changeActiveGrade(grade) {
+      activeGrade = String(grade);
+      switchMainTab('units');
+    }
+
+    function switchMainTab(tab) {
+      ['units', 'reader', 'history', 'admin-dashboard', 'admin-editor'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-tab-${t}`);
+        if (btn) {
+          btn.className = t.startsWith('admin')
+            ? `main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm ${t === 'admin-dashboard' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-amber-50 text-amber-800 border border-amber-200'} whitespace-nowrap`
+            : 'main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-600 hover:bg-indigo-50 whitespace-nowrap';
+          if (currentUser && !currentUser.isAdmin && t.startsWith('admin')) btn.classList.add('hidden');
+        }
+      });
+
+      document.getElementById(`section-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-tab-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = tab === 'admin-dashboard'
+          ? 'main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-rose-600 text-white shadow-sm whitespace-nowrap'
+          : tab === 'admin-editor'
+            ? 'main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-500 text-white shadow-sm whitespace-nowrap'
+            : 'main-tab px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm whitespace-nowrap';
+      }
+
+      if (tab === 'units') renderUnitsGrid();
+      if (tab === 'history') renderStudentHistory();
+      if (tab === 'admin-dashboard') renderAdminDashboard();
+      if (tab === 'admin-editor') renderAdminPassageList();
+    }
+
+    // ==================== UNITS & PROGRESS ====================
+    function renderUnitsGrid() {
+      const passages = getPassages().filter(p => String(p.grade) === String(activeGrade));
+      const submissions = getDB(KEYS.SUBMISSIONS, []).filter(s => currentUser && s.studentEmail === currentUser.email);
+      const completedIds = new Set(submissions.map(s => s.passageId));
+
+      document.getElementById('units-heading').textContent = `Lộ Trình Đọc Hiểu • Global Success ${activeGrade}`;
+
+      const overallTotal = passages.length;
+      const overallDone = passages.filter(p => completedIds.has(p.id)).length;
+      const overallPct = overallTotal ? Math.round((overallDone / overallTotal) * 100) : 0;
+      document.getElementById('overall-grade-pct').textContent = `${overallPct}% (${overallDone}/${overallTotal} bài)`;
+      document.getElementById('overall-grade-bar').style.width = `${overallPct}%`;
+
+      const titles = UNIT_TITLES[activeGrade] || [];
+      document.getElementById('units-grid').innerHTML = titles.map((tName, idx) => {
+        const uNum = String(idx + 1);
+        const uPassages = passages.filter(p => String(p.unit) === uNum);
+        const uDone = uPassages.filter(p => completedIds.has(p.id)).length;
+        const pct = uPassages.length ? Math.round((uDone / uPassages.length) * 100) : 0;
+
+        const passageButtons = uPassages.length
+          ? uPassages.map(p => {
+              const done = completedIds.has(p.id);
+              return `
+                <button onclick="openReader('${p.id}')" class="w-full text-left px-3 py-2 rounded-xl border ${done ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-white border-slate-200 hover:border-indigo-400 text-slate-700'} font-bold text-xs flex items-center justify-between gap-2 transition">
+                  <span class="truncate">${done ? '✅' : '📄'} ${p.title}</span>
+                  <span class="text-[11px] font-extrabold ${done ? 'text-emerald-600' : 'text-indigo-600'} whitespace-nowrap">${done ? 'Làm lại' : 'Làm bài →'}</span>
+                </button>
+              `;
+            }).join('')
+          : `<div class="text-xs italic text-slate-400 font-semibold py-2">Admin chưa đăng bài đọc cho Unit này.</div>`;
+
+        return `
+          <div class="glass-card rounded-3xl p-5 border-2 ${pct === 100 && uPassages.length ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-100'} flex flex-col justify-between space-y-4 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-xs">Unit ${uNum} • Khối ${activeGrade}</span>
+                <span class="text-xs font-extrabold ${pct === 100 && uPassages.length ? 'text-emerald-600' : 'text-slate-500'}">${pct}%</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800">${tName}</h3>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                <div class="h-full ${pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500'} transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="space-y-1.5">${passageButtons}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== READER & AUTO-GRADING ====================
+    function openReader(passageId) {
+      const p = getPassages().find(x => x.id === passageId);
+      if (!p) return;
+      activePassage = p;
+
+      document.getElementById('reader-unit-badge').textContent = `Khối ${p.grade} • Unit ${p.unit}`;
+      document.getElementById('reader-title').textContent = p.title;
+      document.getElementById('reader-passage').innerHTML = p.passage
+        .split(/
++/)
+        .map(para => `<p>${para}</p>`)
+        .join('');
+
+      const audioBox = document.getElementById('reader-audio-box');
+      const player = document.getElementById('reader-audio-player');
+      if (p.audioUrl) {
+        player.src = p.audioUrl;
+        audioBox.classList.remove('hidden');
+      } else {
+        player.removeAttribute('src');
+        audioBox.classList.add('hidden');
+      }
+
+      document.getElementById('reader-result-box').classList.add('hidden');
+      document.getElementById('reader-q-count').textContent = `${p.questions.length} phần câu hỏi`;
+
+      document.getElementById('reader-questions-container').innerHTML = p.questions.map((q, idx) => {
+        if (q.type === 'mcq') {
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5" id="qcard-${idx}">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase">MCQ</span>
+                <p class="font-extrabold text-sm text-slate-800">Câu ${idx + 1}: ${q.prompt}</p>
+              </div>
+              <div class="space-y-1.5">
+                ${(q.options || []).map((opt, oi) => `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-indigo-400 text-xs sm:text-sm font-semibold">
+                    <input type="radio" name="ans_${idx}" value="${oi}" class="mt-1 accent-indigo-600" />
+                    <span><b>${String.fromCharCode(65 + oi)}.</b> ${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div id="qfb-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+            </div>
+          `;
+        }
+        if (q.type === 'tf') {
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5" id="qcard-${idx}">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-extrabold uppercase">True / False</span>
+                <p class="font-extrabold text-sm text-slate-800">Câu ${idx + 1}: ${q.prompt}</p>
+              </div>
+              <div class="flex gap-3">
+                <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer font-bold text-sm">
+                  <input type="radio" name="ans_${idx}" value="True" class="accent-emerald-600" /> True
+                </label>
+                <label class="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer font-bold text-sm">
+                  <input type="radio" name="ans_${idx}" value="False" class="accent-rose-600" /> False
+                </label>
+              </div>
+              <div id="qfb-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+            </div>
+          `;
+        }
+        if (q.type === 'fill') {
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5" id="qcard-${idx}">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Điền từ</span>
+                <p class="font-extrabold text-sm text-slate-800">Câu ${idx + 1}: ${q.prompt}</p>
+              </div>
+              <input type="text" id="fill_${idx}" placeholder="Gõ đáp án chính xác..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold outline-none focus:border-indigo-500" />
+              <div id="qfb-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+            </div>
+          `;
+        }
+        if (q.type === 'group') {
+          return `
+            <div class="p-4 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-3" id="qcard-${idx}">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-purple-200 text-purple-800 text-[10px] font-extrabold uppercase">Câu hỏi chùm</span>
+                <p class="font-extrabold text-sm text-slate-800">Phần ${idx + 1}: ${q.prompt}</p>
+              </div>
+              ${(q.subQuestions || []).map((sq, si) => `
+                <div class="space-y-1">
+                  <p class="text-xs font-extrabold text-slate-700">${idx + 1}.${si + 1} ${sq.q}</p>
+                  <input type="text" id="grp_${idx}_${si}" placeholder="Nhập câu trả lời..." class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-bold outline-none" />
+                </div>
+              `).join('')}
+              <div id="qfb-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+            </div>
+          `;
+        }
+        return '';
+      }).join('');
+
+      switchMainTab('reader');
+    }
+
+    function exitReader() {
+      const player = document.getElementById('reader-audio-player');
+      player.pause();
+      switchMainTab('units');
+    }
+
+    function submitReadingAttempt() {
+      if (!activePassage || !currentUser) return;
+      let totalItems = 0;
+      let correctItems = 0;
+
+      activePassage.questions.forEach((q, idx) => {
+        const fb = document.getElementById(`qfb-${idx}`);
+        if (q.type === 'mcq' || q.type === 'tf') {
+          totalItems++;
+          const picked = document.querySelector(`input[name="ans_${idx}"]:checked`)?.value || '';
+          const isOk = picked.toLowerCase() === String(q.answer).toLowerCase();
+          if (isOk) correctItems++;
+          fb.className = `text-xs font-bold p-2.5 rounded-xl ${isOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+          const rightLabel = q.type === 'mcq' ? String.fromCharCode(65 + Number(q.answer)) : q.answer;
+          fb.textContent = isOk
+            ? `✅ Chính xác! ${q.explanation || ''}`
+            : `❌ Chưa đúng. Đáp án chuẩn: ${rightLabel}. ${q.explanation || ''}`;
+          fb.classList.remove('hidden');
+        } else if (q.type === 'fill') {
+          totalItems++;
+          const typed = (document.getElementById(`fill_${idx}`)?.value || '').trim().toLowerCase();
+          const isOk = typed === String(q.answer).trim().toLowerCase();
+          if (isOk) correctItems++;
+          fb.className = `text-xs font-bold p-2.5 rounded-xl ${isOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+          fb.textContent = isOk
+            ? `✅ Chính xác! ${q.explanation || ''}`
+            : `❌ Chưa đúng. Đáp án chuẩn: "${q.answer}". ${q.explanation || ''}`;
+          fb.classList.remove('hidden');
+        } else if (q.type === 'group') {
+          let subOk = 0;
+          const subs = q.subQuestions || [];
+          subs.forEach((sq, si) => {
+            totalItems++;
+            const val = (document.getElementById(`grp_${idx}_${si}`)?.value || '').trim().toLowerCase();
+            if (val === String(sq.answer).trim().toLowerCase()) { correctItems++; subOk++; }
+          });
+          fb.className = `text-xs font-bold p-2.5 rounded-xl ${subOk === subs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
+          fb.textContent = `Bạn trả lời đúng ${subOk}/${subs.length} ý nhỏ. Đáp án: ${subs.map(s => s.answer).join(' | ')}`;
+          fb.classList.remove('hidden');
+        }
+      });
+
+      const score10 = totalItems ? Number(((correctItems / totalItems) * 10).toFixed(1)) : 10;
+      document.getElementById('result-score-headline').textContent = `${score10} / 10 điểm`;
+      document.getElementById('result-detail-text').textContent = `Bạn trả lời đúng ${correctItems}/${totalItems} ý. Hệ thống đã ghi nhận hoàn thành bài học vào tiến độ Unit ${activePassage.unit} (Khối ${activePassage.grade}).`;
+      document.getElementById('reader-result-box').classList.remove('hidden');
+
+      const subs = getDB(KEYS.SUBMISSIONS, []);
+      subs.unshift({
+        id: 'sub_' + Date.now(),
+        passageId: activePassage.id,
+        passageTitle: activePassage.title,
+        grade: activePassage.grade,
+        unit: activePassage.unit,
+        studentEmail: currentUser.email,
+        studentName: currentUser.name,
+        studentClass: currentUser.className,
+        autoScore: score10,
+        teacherScore: '',
+        feedback: '',
+        submittedAt: new Date().toLocaleString('vi-VN')
+      });
+      setDB(KEYS.SUBMISSIONS, subs);
+    }
+
+    // ==================== STUDENT HISTORY ====================
+    function renderStudentHistory() {
+      const subs = getDB(KEYS.SUBMISSIONS, []).filter(s => s.studentEmail === currentUser.email);
+      const tbody = document.getElementById('student-history-tbody');
+      if (!subs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 font-bold">Em chưa nộp bài đọc nào. Hãy bắt đầu luyện tập nhé!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = subs.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3 font-extrabold text-slate-800">${s.passageTitle} <span class="text-xs text-indigo-600">(K${s.grade}-U${s.unit})</span></td>
+          <td class="py-3 px-3 text-xs font-semibold text-slate-500">${s.submittedAt}</td>
+          <td class="py-3 px-3 font-extrabold text-sky-700">${s.autoScore} / 10</td>
+          <td class="py-3 px-3 font-extrabold text-emerald-700">${s.teacherScore !== '' ? s.teacherScore + ' / 10' : 'Chưa chấm'}</td>
+          <td class="py-3 px-3 text-xs font-semibold text-slate-600">${s.feedback || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function renderAdminDashboard() {
+      const usersObj = getDB(KEYS.USERS, {});
+      let students = Object.values(usersObj);
+      const passages = getPassages();
+      const subs = getDB(KEYS.SUBMISSIONS, []);
+
+      document.getElementById('adm-stat-students').textContent = students.length;
+      document.getElementById('adm-stat-passages').textContent = passages.length;
+      document.getElementById('adm-stat-submissions').textContent = subs.length;
+      const avg = subs.length ? (subs.reduce((a, b) => a + Number(b.teacherScore !== '' ? b.teacherScore : b.autoScore), 0) / subs.length).toFixed(1) : '0.0';
+      document.getElementById('adm-stat-avgscore').textContent = avg;
+
+      const fGrade = document.getElementById('adm-filter-grade').value;
+      if (fGrade !== 'all') students = students.filter(s => String(s.grade) === fGrade);
+
+      const stBody = document.getElementById('adm-students-tbody');
+      stBody.innerHTML = students.length ? students.map(st => {
+        const stSubs = subs.filter(x => x.studentEmail === st.email);
+        const doneSet = new Set(stSubs.map(x => x.passageId));
+        const gPass = passages.filter(p => String(p.grade) === String(st.grade));
+        const doneInGrade = gPass.filter(p => doneSet.has(p.id)).length;
+        const pct = gPass.length ? Math.round((doneInGrade / gPass.length) * 100) : 0;
+        const stAvg = stSubs.length ? (stSubs.reduce((a, b) => a + Number(b.teacherScore !== '' ? b.teacherScore : b.autoScore), 0) / stSubs.length).toFixed(1) : '—';
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 font-extrabold text-slate-800">${st.name}</td>
+            <td class="py-3 px-3 text-xs font-bold text-indigo-600">Khối ${st.grade} • ${st.className}</td>
+            <td class="py-3 px-3 font-bold">${doneSet.size} bài</td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <div class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
+                <span class="text-xs font-extrabold text-emerald-700">${pct}%</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 font-extrabold text-amber-600">${stAvg}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="5" class="py-6 text-center text-slate-400 font-bold">Chưa có học sinh đăng ký.</td></tr>`;
+
+      const subBody = document.getElementById('adm-submissions-tbody');
+      subBody.innerHTML = subs.length ? subs.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3 font-extrabold text-slate-800">${s.studentName} <div class="text-[11px] font-semibold text-slate-400">${s.studentClass}</div></td>
+          <td class="py-3 px-3 text-xs font-bold text-indigo-700">${s.passageTitle} (K${s.grade}-U${s.unit})</td>
+          <td class="py-3 px-3 font-extrabold text-sky-700">${s.autoScore}</td>
+          <td class="py-3 px-3 space-y-1">
+            <input type="number" step="0.5" min="0" max="10" id="tscore_${s.id}" value="${s.teacherScore}" placeholder="Điểm GV" class="w-20 px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold" />
+            <input type="text" id="tfb_${s.id}" value="${(s.feedback || '').replace(/"/g, '&quot;')}" placeholder="Nhận xét / feedback cho học sinh..." class="w-full px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" />
+          </td>
+          <td class="py-3 px-3 text-right">
+            <button onclick="saveTeacherFeedback('${s.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-extrabold text-xs btn-3d">Lưu</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" class="py-6 text-center text-slate-400 font-bold">Chưa có bài nộp nào từ học sinh.</td></tr>`;
+    }
+
+    function saveTeacherFeedback(subId) {
+      const subs = getDB(KEYS.SUBMISSIONS, []);
+      const item = subs.find(s => s.id === subId);
+      if (!item) return;
+      item.teacherScore = document.getElementById(`tscore_${subId}`).value.trim();
+      item.feedback = document.getElementById(`tfb_${subId}`).value.trim();
+      setDB(KEYS.SUBMISSIONS, subs);
+      alert(`✅ Đã lưu điểm và feedback cho học sinh ${item.studentName}!`);
+      renderAdminDashboard();
+    }
+
+    function exportExcelReport() {
+      const subs = getDB(KEYS.SUBMISSIONS, []);
+      if (!subs.length) return alert('Chưa có dữ liệu bài nộp để xuất Excel.');
+      const rows = subs.map((s, i) => ({
+        'STT': i + 1,
+        'Học Sinh': s.studentName,
+        'Lớp': s.studentClass,
+        'Bài Đọc': s.passageTitle,
+        'Khối': s.grade,
+        'Unit': s.unit,
+        'Điểm Máy Chấm': s.autoScore,
+        'Điểm GV Chấm': s.teacherScore,
+        'Feedback': s.feedback,
+        'Thời Gian Nộp': s.submittedAt
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'BaoCaoDocHieu');
+      XLSX.writeFile(wb, 'Bao_Cao_Doc_Hieu_THPT.xlsx');
+    }
+
+    // ==================== ADMIN EDITOR ====================
+    function handleAudioFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { tempUploadedAudio = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function addQuestionBlock(type, data = null) {
+      const container = document.getElementById('ed-questions-list');
+      const div = document.createElement('div');
+      div.className = 'ed-q-block p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5';
+      div.dataset.type = type;
+
+      const labelMap = { mcq: 'MCQ (4 lựa chọn)', tf: 'True / False', fill: 'Điền từ', group: 'Câu hỏi chùm' };
+      let inner = `
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase">${labelMap[type]}</span>
+          <button type="button" onclick="this.parentElement.parentElement.remove()" class="text-xs font-bold text-rose-500">✕ Xóa</button>
+        </div>
+        <input type="text" class="eq-prompt w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold" placeholder="Nhập nội dung câu hỏi..." value="${data?.prompt || ''}" />
+      `;
+
+      if (type === 'mcq') {
+        const opts = data?.options || ['', '', '', ''];
+        inner += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" class="eq-opt0 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" placeholder="Đáp án A" value="${opts[0]}" />
+            <input type="text" class="eq-opt1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" placeholder="Đáp án B" value="${opts[1]}" />
+            <input type="text" class="eq-opt2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" placeholder="Đáp án C" value="${opts[2]}" />
+            <input type="text" class="eq-opt3 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" placeholder="Đáp án D" value="${opts[3]}" />
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <select class="eq-ans px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+              <option value="0" ${data?.answer == '0' ? 'selected' : ''}>Đáp án đúng: A</option>
+              <option value="1" ${data?.answer == '1' ? 'selected' : ''}>Đáp án đúng: B</option>
+              <option value="2" ${data?.answer == '2' ? 'selected' : ''}>Đáp án đúng: C</option>
+              <option value="3" ${data?.answer == '3' ? 'selected' : ''}>Đáp án đúng: D</option>
+            </select>
+            <input type="text" class="eq-exp flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Giải thích ngắn (tùy chọn)" value="${data?.explanation || ''}" />
+          </div>
+        `;
+      } else if (type === 'tf') {
+        inner += `
+          <div class="flex flex-wrap gap-2 items-center">
+            <select class="eq-ans px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+              <option value="True" ${data?.answer === 'True' ? 'selected' : ''}>Đáp án đúng: True</option>
+              <option value="False" ${data?.answer === 'False' ? 'selected' : ''}>Đáp án đúng: False</option>
+            </select>
+            <input type="text" class="eq-exp flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Giải thích ngắn (tùy chọn)" value="${data?.explanation || ''}" />
+          </div>
+        `;
+      } else if (type === 'fill') {
+        inner += `
+          <div class="flex flex-wrap gap-2 items-center">
+            <input type="text" class="eq-ans px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold" placeholder="Từ khóa đáp án chuẩn" value="${data?.answer || ''}" />
+            <input type="text" class="eq-exp flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Giải thích ngắn (tùy chọn)" value="${data?.explanation || ''}" />
+          </div>
+        `;
+      } else if (type === 'group') {
+        const subText = (data?.subQuestions || [{ q: '', answer: '' }]).map(s => `${s.q} => ${s.answer}`).join('\n');
+        inner += `
+          <textarea class="eq-group-raw w-full p-3 rounded-xl border border-slate-200 bg-white text-xs font-mono" rows="3" placeholder="Mỗi dòng 1 ý nhỏ theo định dạng: Câu hỏi => Đáp án">${subText}</textarea>
+        `;
+      }
+
+      div.innerHTML = inner;
+      container.appendChild(div);
+    }
+
+    function resetEditorForm() {
+      document.getElementById('edit-passage-id').value = '';
+      document.getElementById('ed-title').value = '';
+      document.getElementById('ed-passage').value = '';
+      document.getElementById('ed-audio-url').value = '';
+      document.getElementById('ed-audio-file').value = '';
+      tempUploadedAudio = '';
+      document.getElementById('ed-questions-list').innerHTML = '';
+    }
+
+    function savePassageFromEditor() {
+      const id = document.getElementById('edit-passage-id').value || ('p_' + Date.now());
+      const grade = document.getElementById('ed-grade').value;
+      const unit = document.getElementById('ed-unit').value;
+      const title = document.getElementById('ed-title').value.trim();
+      const passage = document.getElementById('ed-passage').value.trim();
+      const audioUrl = document.getElementById('ed-audio-url').value.trim() || tempUploadedAudio || '';
+
+      if (!title || !passage) return alert('Vui lòng nhập Tiêu đề và Nội dung bài đọc!');
+
+      const questions = [];
+      document.querySelectorAll('.ed-q-block').forEach(el => {
+        const type = el.dataset.type;
+        const prompt = el.querySelector('.eq-prompt').value.trim();
+        if (!prompt) return;
+
+        if (type === 'mcq') {
+          questions.push({
+            type, prompt,
+            options: [
+              el.querySelector('.eq-opt0').value.trim(),
+              el.querySelector('.eq-opt1').value.trim(),
+              el.querySelector('.eq-opt2').value.trim(),
+              el.querySelector('.eq-opt3').value.trim()
+            ],
+            answer: el.querySelector('.eq-ans').value,
+            explanation: el.querySelector('.eq-exp').value.trim()
+          });
+        } else if (type === 'tf' || type === 'fill') {
+          questions.push({
+            type, prompt,
+            answer: el.querySelector('.eq-ans').value.trim(),
+            explanation: el.querySelector('.eq-exp').value.trim()
+          });
+        } else if (type === 'group') {
+          const lines = el.querySelector('.eq-group-raw').value.split('
+').map(l => l.trim()).filter(Boolean);
+          const subQuestions = lines.map(l => {
+            const parts = l.split('=>');
+            return { q: (parts[0] || '').trim(), answer: (parts[1] || '').trim() };
+          });
+          questions.push({ type, prompt, subQuestions });
+        }
+      });
+
+      if (!questions.length) return alert('Hãy thêm ít nhất 1 câu hỏi cho bài đọc!');
+
+      const list = getPassages();
+      const existingIdx = list.findIndex(x => x.id === id);
+      const newObj = { id, grade, unit, title, audioUrl, passage, questions };
+      if (existingIdx >= 0) list[existingIdx] = newObj;
+      else list.unshift(newObj);
+
+      setDB(KEYS.PASSAGES, list);
+      alert('✅ Đã lưu & xuất bản bài đọc thành công!');
+      resetEditorForm();
+      renderAdminPassageList();
+    }
+
+    function renderAdminPassageList() {
+      const list = getPassages();
+      document.getElementById('adm-passages-manage-list').innerHTML = list.map(p => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-extrabold">K${p.grade} • Unit ${p.unit}</span>
+            <span class="font-extrabold text-sm text-slate-800 ml-1">${p.title}</span>
+            <span class="text-xs text-slate-500 ml-1">(${p.questions.length} phần câu hỏi)</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="editPassage('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">Sửa</button>
+            <button onclick="deletePassage('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editPassage(id) {
+      const p = getPassages().find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('edit-passage-id').value = p.id;
+      document.getElementById('ed-grade').value = p.grade;
+      document.getElementById('ed-unit').value = p.unit;
+      document.getElementById('ed-title').value = p.title;
+      document.getElementById('ed-passage').value = p.passage;
+      document.getElementById('ed-audio-url').value = p.audioUrl && !p.audioUrl.startsWith('data:') ? p.audioUrl : '';
+      tempUploadedAudio = p.audioUrl && p.audioUrl.startsWith('data:') ? p.audioUrl : '';
+      document.getElementById('ed-questions-list').innerHTML = '';
+      p.questions.forEach(q => addQuestionBlock(q.type, q));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deletePassage(id) {
+      if (!confirm('Xóa bài đọc này khỏi hệ thống?')) return;
+      const list = getPassages().filter(x => x.id !== id);
+      setDB(KEYS.PASSAGES, list);
+      renderAdminPassageList();
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      getPassages();
+      const saved = getDB(KEYS.CURRENT, null);
+      if (saved) {
+        currentUser = saved;
+        enterApp();
+      }
+    });
+  </script>
+</body>
+</html>
